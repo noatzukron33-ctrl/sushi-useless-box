@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קופסת הסושי העקשנית</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: indigo seigaiha night, a black-lacquer jubako box on a bamboo makisu, an oshinagaki menu card beside it */
+:root{
+  --ai:#141d33;        /* indigo ground */
+  --wave:#1d2a47;      /* seigaiha lines */
+  --gold:#d6b061;      /* maki-e gold */
+  --shu:#d4462b;       /* vermilion lacquer */
+  --washi:#f0e8d6;     /* menu paper */
+  --sumi:#1d1915;      /* ink */
+  --mist:#b9bccb;      /* soft text on indigo */
+  --f-jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-he:"Frank Ruhl Libre","David","Times New Roman",serif;
+  --f-body:"Assistant","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--washi);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-color:var(--ai);
+  background-image:
+    radial-gradient(circle at 100% 150%, var(--ai) 24%, var(--wave) 24%, var(--wave) 28%, var(--ai) 28%, var(--ai) 36%, var(--wave) 36%, var(--wave) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, var(--ai) 24%, var(--wave) 24%, var(--wave) 28%, var(--ai) 28%, var(--ai) 36%, var(--wave) 36%, var(--wave) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, var(--wave) 10%, var(--ai) 10%, var(--ai) 23%, var(--wave) 23%, var(--wave) 30%, var(--ai) 30%, var(--ai) 43%, var(--wave) 43%, var(--wave) 50%, var(--ai) 50%, var(--ai) 63%, var(--wave) 63%, var(--wave) 71%, transparent 71%, transparent),
+    radial-gradient(circle at 100% 50%, var(--wave) 5%, var(--ai) 5%, var(--ai) 15%, var(--wave) 15%, var(--wave) 20%, var(--ai) 20%, var(--ai) 29%, var(--wave) 29%, var(--wave) 34%, var(--ai) 34%, var(--ai) 44%, var(--wave) 44%, var(--wave) 49%, transparent 49%, transparent),
+    radial-gradient(circle at 0 50%, var(--wave) 5%, var(--ai) 5%, var(--ai) 15%, var(--wave) 15%, var(--wave) 20%, var(--ai) 20%, var(--ai) 29%, var(--wave) 29%, var(--wave) 34%, var(--ai) 34%, var(--ai) 44%, var(--wave) 44%, var(--wave) 49%, transparent 49%, transparent);
+  background-size:100px 50px;
+}
+.wrap{
+  max-width:1180px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:2rem 3rem;
+}
+header{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.5rem}
+.seal{
+  writing-mode:vertical-rl;font-family:var(--f-jp);font-weight:800;font-size:1.15rem;letter-spacing:.15em;
+  background:var(--shu);color:var(--washi);padding:.55rem .4rem;border-radius:4px;
+  box-shadow:inset 0 0 0 2px rgba(240,232,214,.35);transform:rotate(-3deg);flex:none;
+}
+h1{font-family:var(--f-he);font-weight:900;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.05;margin:0;text-wrap:balance;color:var(--washi)}
+.sub{margin:.35rem 0 0;color:var(--mist);font-size:1.05rem}
+.sub b{color:var(--gold);font-weight:600}
+
+main{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){main{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+
+.stage{position:relative;width:100%}
+.stage svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.hint{margin:.6rem 0 0;text-align:center;color:var(--mist);font-size:.95rem}
+.hint kbd{font-family:var(--f-body);font-size:.85em;border:1px solid var(--mist);border-radius:4px;padding:0 .35em;color:var(--washi)}
+
+.sw{cursor:pointer;outline:none}
+.sw:focus-visible .plate{stroke:var(--washi);stroke-width:3}
+.jp{font-family:var(--f-jp)}
+
+.bubble{
+  position:absolute;left:50%;top:20%;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;
+  background:var(--washi);color:var(--sumi);border:2px solid var(--sumi);border-radius:14px;
+  padding:.4rem .8rem .45rem;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .15s, transform .15s;white-space:nowrap;max-width:70vw;
+  box-shadow:0 6px 0 rgba(0,0,0,.25);
+}
+.bubble.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--washi);border-right:2px solid var(--sumi);border-bottom:2px solid var(--sumi);transform:translateX(-50%) rotate(45deg)}
+.bubble .bj{display:block;font-family:var(--f-jp);font-weight:700;font-size:clamp(.95rem,2.2vw,1.2rem);line-height:1.3}
+.bubble .bh{display:block;font-family:var(--f-he);font-weight:700;font-size:clamp(.85rem,2vw,1.02rem);line-height:1.3;color:#6a2a1c}
+
+/* Oshinagaki menu card */
+.menu{
+  background:var(--washi);color:var(--sumi);border-radius:6px;padding:1.2rem 1.1rem 1.1rem;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;
+  box-shadow:0 0 0 6px #2a1d1b, 0 0 0 7px var(--gold), 0 18px 40px rgba(0,0,0,.45);
+  margin:7px;
+}
+.menu-title{writing-mode:vertical-rl;font-family:var(--f-jp);font-weight:800;font-size:1.7rem;letter-spacing:.2em;color:var(--sumi);border-inline-start:2px solid var(--shu);padding-inline-start:.6rem;margin:0;line-height:1}
+.menu-body{min-width:0;display:flex;flex-direction:column;gap:.9rem}
+.menu-body h2{margin:0;font-family:var(--f-he);font-weight:700;font-size:1.2rem}
+.menu-body h2 small{display:block;font-family:var(--f-body);font-weight:400;font-size:.85rem;color:#6d6458}
+ol.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.items li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px dashed #b9ad95}
+ol.items li:last-child{border-bottom:0}
+.num{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--shu);color:var(--washi);font-family:var(--f-jp);font-weight:800;font-size:1.05rem}
+li.lit .num{box-shadow:0 0 0 3px #f4b49f}
+.names{min-width:0;line-height:1.2}
+.names .n-jp{font-family:var(--f-jp);font-weight:700;font-size:1rem}
+.names .n-he{display:block;font-size:.9rem;color:#5a5247}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;font-size:1rem;color:#6a2a1c}
+.cnt small{font-weight:400;color:#6d6458;font-size:.8rem}
+.tally{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;border-top:2px solid var(--sumi);padding-top:.7rem}
+.tally .big{font-family:var(--f-he);font-weight:900;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.tally .lbl{font-size:.9rem;color:#5a5247}
+.mood{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.9rem;padding:.2rem .65rem;border-radius:99px;background:#dfe9d3;color:#2f4a1e}
+.mood[data-m="1"]{background:#f6e2b3;color:#6b4a07}
+.mood[data-m="2"]{background:#f6c9bd;color:#8a1f0c}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.btns{display:flex;gap:.4rem}
+button{font-family:var(--f-body);font-size:.9rem;font-weight:600;border:1.5px solid var(--sumi);background:transparent;color:var(--sumi);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+button:hover{background:#e4d9c2}
+button:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+</style>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <div class="seal" aria-hidden="true">無用の箱</div>
+    <div>
+      <h1>קופסת הסושי העקשנית</h1>
+      <p class="sub">חמישה מתגים, חמישה סושי, ו<b>אף מתג לא נשאר דולק</b>. מדליקים, והסושי יוצא עם הצ׳ופסטיקס ומכבה.</p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-label="הקופסה">
+      <div class="stage" id="stage">
+        <svg id="scene" viewBox="0 40 800 510" role="group" aria-label="קופסת לכה יפנית עם חמישה מתגים">
+          <defs>
+            <linearGradient id="gFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1f1c"/><stop offset="1" stop-color="#100a09"/></linearGradient>
+            <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160e0d"/><stop offset=".7" stop-color="#2f201d"/><stop offset="1" stop-color="#3d2a26"/></linearGradient>
+            <linearGradient id="gSlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0905"/><stop offset="1" stop-color="#8a2514"/></linearGradient>
+            <linearGradient id="gShu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e2213"/><stop offset="1" stop-color="#c13f25"/></linearGradient>
+            <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d993"/><stop offset="1" stop-color="#9c7530"/></linearGradient>
+            <linearGradient id="gLever" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3531"/><stop offset=".45" stop-color="#120b0a"/><stop offset="1" stop-color="#2e201d"/></linearGradient>
+            <radialGradient id="gKnob" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ff9a7c"/><stop offset=".45" stop-color="#d4462b"/><stop offset="1" stop-color="#7a1c0e"/></radialGradient>
+            <linearGradient id="gBamboo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b59d63"/><stop offset="1" stop-color="#d7c28a"/></linearGradient>
+            <linearGradient id="gStick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0583a"/><stop offset="1" stop-color="#8e2615"/></linearGradient>
+            <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="soft" x="-.2" y="-1" width="1.4" height="3"><feGaussianBlur stdDeviation="6"/></filter>
+            <pattern id="pWave" width="28" height="14" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="#d6b061" stroke-width="1.1">
+                <path d="M0 14a14 14 0 0 1 28 0"/><path d="M5 14a9 9 0 0 1 18 0"/><path d="M10 14a4 4 0 0 1 8 0"/>
+                <path d="M-14 7a14 14 0 0 1 28 0" opacity=".6"/><path d="M14 7a14 14 0 0 1 28 0" opacity=".6"/>
+              </g>
+            </pattern>
+            <clipPath id="clipSlot"><polygon points="120,40 680,40 688,238 112,238"/></clipPath>
+          </defs>
+
+          <g id="world">
+            <!-- makisu bamboo mat -->
+            <polygon points="30,452 770,452 800,548 0,548" fill="url(#gBamboo)"/>
+            <g id="slats" stroke="#8d7645" stroke-width="1.3" opacity=".7"></g>
+            <line x1="12" y1="482" x2="788" y2="482" stroke="#4a5a32" stroke-width="2"/>
+            <line x1="5" y1="522" x2="795" y2="522" stroke="#4a5a32" stroke-width="2"/>
+            <ellipse cx="400" cy="484" rx="360" ry="12" fill="#000" opacity=".45" filter="url(#soft)"/>
+
+            <!-- front face -->
+            <rect x="60" y="300" width="680" height="180" fill="url(#gFront)"/>
+            <rect x="72" y="312" width="656" height="156" rx="3" fill="none" stroke="#d6b061" stroke-width="1.4" opacity=".8"/>
+            <rect x="80" y="424" width="640" height="38" fill="url(#pWave)" opacity=".45"/>
+            <text x="400" y="410" text-anchor="middle" class="jp" font-size="17" fill="#d6b061" letter-spacing="10" font-weight="700">寿司箱</text>
+            <g fill="#d6b061">
+              <path d="M60 300h22v4H64v18h-4z"/><path d="M740 300h-22v4h14v18h4z"/>
+              <path d="M60 480h22v-4H64v-18h-4z"/><path d="M740 480h-22v-4h14v-18h4z"/>
+            </g>
+            <g transform="rotate(-5 690 437)">
+              <rect x="670" y="416" width="40" height="42" rx="3" fill="#d4462b"/>
+              <rect x="673" y="419" width="34" height="36" rx="2" fill="none" stroke="#f0e8d6" stroke-width="1.2" opacity=".7"/>
+              <text x="690" y="436" text-anchor="middle" class="jp" font-size="15" font-weight="800" fill="#f0e8d6">無</text>
+              <text x="690" y="452" text-anchor="middle" class="jp" font-size="15" font-weight="800" fill="#f0e8d6">用</text>
+            </g>
+            <g id="labels"></g>
+
+            <!-- top surface -->
+            <polygon points="100,195 700,195 740,300 60,300" fill="url(#gTop)"/>
+            <line x1="60" y1="300" x2="740" y2="300" stroke="#d6b061" stroke-width="2"/>
+            <line x1="100" y1="195" x2="700" y2="195" stroke="#d6b061" stroke-width="1" opacity=".5"/>
+            <polygon points="120,201 680,201 688,238 112,238" fill="url(#gSlot)"/>
+
+            <!-- lid -->
+            <g id="lid">
+              <g id="lidTop">
+                <polygon points="120,201 680,201 688,238 112,238" fill="#1f1514"/>
+                <polygon points="128,205 672,205 678,233 122,233" fill="none" stroke="#d6b061" stroke-width="1" opacity=".75"/>
+                <rect x="384" y="232" width="32" height="6" rx="2" fill="url(#gBrass)"/>
+              </g>
+              <g id="lidUnder" style="display:none">
+                <polygon points="120,201 680,201 688,238 112,238" fill="url(#gShu)"/>
+                <polygon points="128,205 672,205 678,233 122,233" fill="none" stroke="#f0c070" stroke-width="1" opacity=".5"/>
+              </g>
+            </g>
+
+            <!-- the sushi who lives inside -->
+            <g clip-path="url(#clipSlot)">
+              <g id="peek">
+                <g id="nigiri">
+                  <ellipse cx="0" cy="4" rx="34" ry="22" fill="#f8f4ea" stroke="#d8cdb8" stroke-width="1.2"/>
+                  <g fill="#e3dacb"><ellipse cx="-22" cy="18" rx="3" ry="1.6" transform="rotate(20 -22 18)"/><ellipse cx="24" cy="20" rx="3" ry="1.6" transform="rotate(-15 24 20)"/><ellipse cx="6" cy="23" rx="3" ry="1.5"/><ellipse cx="-28" cy="6" rx="2.6" ry="1.4" transform="rotate(60 -28 6)"/></g>
+                </g>
+                <g class="top" data-t="maguro">
+                  <path d="M-40,2 C-38,-18 -12,-28 8,-26 C26,-24 40,-14 42,-2 C30,-6 -20,-6 -40,2Z" fill="#b8243a"/>
+                  <path d="M-28,-10 C-10,-20 12,-20 30,-12" stroke="#d9455a" stroke-width="2" fill="none" opacity=".7"/>
+                </g>
+                <g class="top" data-t="salmon">
+                  <path d="M-40,2 C-38,-18 -12,-28 8,-26 C26,-24 40,-14 42,-2 C30,-6 -20,-6 -40,2Z" fill="#f2875a"/>
+                  <g stroke="#fde2cf" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-26,-4 C-22,-12 -18,-18 -12,-22"/><path d="M-10,-6 C-6,-14 -2,-20 6,-24"/><path d="M8,-6 C12,-12 16,-18 22,-20"/><path d="M24,-5 C27,-9 31,-12 35,-12"/></g>
+                </g>
+                <g class="top" data-t="tamago">
+                  <rect x="-37" y="-24" width="74" height="24" rx="6" fill="#f3c845"/>
+                  <rect x="-37" y="-24" width="74" height="6" rx="3" fill="#c98f24" opacity=".6"/>
+                  <rect x="-28" y="-26" width="11" height="52" rx="2" fill="#1f281d"/>
+                </g>
+                <g class="top" data-t="ebi">
+                  <path d="M44,-6 L58,-18 L56,-2 L62,4 L46,4Z" fill="#e2502e"/>
+                  <path d="M-40,2 C-38,-18 -12,-28 8,-26 C26,-24 40,-14 44,-2 C30,-6 -20,-6 -40,2Z" fill="#fbe6da"/>
+                  <g fill="#f0703f"><path d="M-30,-6 C-26,-14 -20,-18 -16,-20 L-10,-21 C-16,-16 -20,-10 -22,-6Z"/><path d="M-6,-8 C-2,-16 4,-21 10,-23 L16,-22 C10,-18 6,-12 4,-7Z"/><path d="M16,-7 C20,-14 26,-18 32,-17 L36,-13 C30,-12 26,-9 24,-6Z"/></g>
+                </g>
+                <g class="top" data-t="maki">
+                  <circle cx="0" cy="0" r="28" fill="#1c241b"/>
+                  <circle cx="0" cy="0" r="22.5" fill="#f8f4ea"/>
+                  <g fill="#5d9c3a"><path d="M-7,-14 L0,-20 L7,-14 L0,-9Z"/><path d="M-3,-16 L0,-18 L3,-16 L0,-13Z" fill="#c8e3a3"/></g>
+                </g>
+                <g id="face">
+                  <ellipse id="blushL" cx="-21" cy="14" rx="5" ry="3" fill="#f29a9a" opacity=".7"/>
+                  <ellipse id="blushR" cx="21" cy="14" rx="5" ry="3" fill="#f29a9a" opacity=".7"/>
+                  <g id="eyes">
+                    <ellipse cx="-11" cy="8" rx="3.2" ry="4.2" fill="#1d1915"/><circle cx="-10" cy="6.4" r="1.2" fill="#fff"/>
+                    <ellipse cx="11" cy="8" rx="3.2" ry="4.2" fill="#1d1915"/><circle cx="12" cy="6.4" r="1.2" fill="#fff"/>
+                  </g>
+                  <g id="brows" stroke="#1d1915" stroke-width="2.2" stroke-linecap="round" style="display:none"><path id="browL" d="M-16,1 L-7,3"/><path id="browR" d="M7,3 L16,1"/></g>
+                  <path id="mouth" d="M-4,15 Q0,19 4,15" stroke="#1d1915" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="vein" style="display:none" stroke="#e0281a" stroke-width="2.4" stroke-linecap="round" fill="none" transform="translate(30 -26)">
+                  <path d="M-6,-2 Q-2,-2 -2,-6"/><path d="M2,-6 Q2,-2 6,-2"/><path d="M6,2 Q2,2 2,6"/><path d="M-2,6 Q-2,2 -6,2"/>
+                </g>
+              </g>
+            </g>
+
+            <g id="switches"></g>
+
+            <!-- chopstick arm -->
+            <g clip-path="url(#clipSlot)">
+              <g id="arm">
+                <polygon points="-7,26 -2.4,26 -1,-60 -2.8,-60" fill="url(#gStick)"/>
+                <polygon points="2.4,26 7,26 2.8,-60 1,-60" fill="url(#gStick)"/>
+                <polygon points="-2.4,-46 -1.4,-46 -1,-60 -2.8,-60" fill="#e9cf9c"/>
+                <polygon points="1.4,-46 2.4,-46 2.8,-60 1,-60" fill="#e9cf9c"/>
+                <rect x="-7.5" y="10" width="15" height="4" fill="#d6b061"/>
+                <circle cx="3" cy="2" r="7" fill="#f8f4ea" stroke="#d8cdb8" stroke-width="1.2"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="bubble" id="bubble" aria-live="polite"><span class="bj" lang="ja"></span><span class="bh"></span></div>
+      </div>
+      <p class="hint">לוחצים על מתג, או על המקשים <kbd>1</kbd>–<kbd>5</kbd>. אפשר להדליק כמה בבת אחת.</p>
+    </section>
+
+    <aside class="menu" aria-label="תפריט">
+      <p class="menu-title" lang="ja">お品書き</p>
+      <div class="menu-body">
+        <h2>התפריט של הקופסה<small>כמה פעמים כל סושי כיבה את המתג שלו</small></h2>
+        <ol class="items" id="items"></ol>
+        <div class="tally">
+          <span class="lbl">סה״כ כיבויים</span>
+          <span class="big" id="total">0</span>
+        </div>
+        <div class="row">
+          <span class="mood" id="mood" data-m="0">מצב רוח: רגוע</span>
+          <div class="btns">
+            <button type="button" id="soundBtn" aria-pressed="true">צליל: פועל</button>
+            <button type="button" id="resetBtn">איפוס</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const SUSHI = [
+    { k:"一", jp:"まぐろ",  he:"טונה",       t:"maguro" },
+    { k:"二", jp:"サーモン", he:"סלמון",      t:"salmon" },
+    { k:"三", jp:"玉子",    he:"טמאגו",      t:"tamago" },
+    { k:"四", jp:"えび",    he:"שרימפס",     t:"ebi" },
+    { k:"五", jp:"かっぱ巻", he:"קאפה מאקי",  t:"maki" },
+  ];
+  const SX = [240, 320, 400, 480, 560];
+  const PIV_Y = 283, LEV_LEN = 74, TILT = 28, STICK = 60, ARM_Y = 228;
+
+  const LINES = [
+    [["はい、消します。","בסדר, מכבה."],["失礼します。","סליחה, רק רגע."],["いいえ、結構です。","לא, תודה."],["しーっ。","ששש… ישנים פה."]],
+    [["また？","שוב?"],["しつこいなあ…","כמה עקשנות…"],["お茶でもどうぞ。","אולי כוס תה ירוק במקום?"],["はぁ…","אוף…"]],
+    [["やめて！","די כבר!"],["ワサビ入れるよ！","עוד פעם אחת ויש וואסבי!"],["もう怒った！","זהו, התעצבנתי!"],["寝てたのに！","ישנתי פה בשקט!"]],
+  ];
+  const ALL = ["全部？！","את כולם?! ברצינות?!"];
+  const SELF = ["あ、どうも。","אה, תודה."];
+
+  const $ = id => document.getElementById(id);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- state ----------
+  const S = { lid:1, armX:SX[2]+99, armY:90, peekY:90, armA:0, look:0, shake:0 };
+  SX.forEach((_, i) => S["l"+i] = -TILT);
+  const on = [false,false,false,false,false], onAt = [0,0,0,0,0];
+  let counts = [0,0,0,0,0], total = 0, soundOn = true, busy = false, current = 2;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("muyo-sushi-box") || "null");
+    if (saved && Array.isArray(saved.counts)) { counts = saved.counts.map(n => +n || 0).slice(0,5); total = +saved.total || 0; soundOn = saved.sound !== false; }
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("muyo-sushi-box", JSON.stringify({ counts, total, sound: soundOn })); } catch (e) {} };
+
+  // ---------- build scene ----------
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const a in attrs) el.setAttribute(a, attrs[a]); if (parent) parent.appendChild(el); return el; };
+
+  const slats = $("slats");
+  for (let k = 0; k <= 52; k++) mk("line", { x1: 30 + k*740/52, y1: 452, x2: k*800/52, y2: 548 }, slats);
+
+  const labels = $("labels"), swG = $("switches"), lamps = [], levers = [], swEls = [];
+  SX.forEach((sx, i) => {
+    const lamp = mk("circle", { cx: sx, cy: 326, r: 5, fill: "#3a2320", stroke: "#d6b061", "stroke-width": 1 }, labels);
+    lamps.push(lamp);
+    const t = mk("text", { x: sx, y: 370, "text-anchor": "middle", class: "jp", "font-size": 30, "font-weight": 800, fill: "#d6b061" }, labels);
+    t.textContent = SUSHI[i].k;
+
+    const g = mk("g", { class: "sw", tabindex: 0, role: "switch", "aria-checked": "false", "aria-label": `מתג ${i+1}: ${SUSHI[i].he}` }, swG);
+    mk("rect", { x: sx-42, y: 180, width: 84, height: 120, fill: "transparent" }, g);
+    mk("rect", { class: "plate", x: sx-26, y: PIV_Y-9, width: 52, height: 18, rx: 9, fill: "url(#gBrass)", stroke: "#6e5220", "stroke-width": 1 }, g);
+    mk("rect", { x: sx-15, y: PIV_Y-3, width: 30, height: 6, rx: 3, fill: "#2a1a10" }, g);
+    const lev = mk("g", {}, g);
+    mk("rect", { x: -4.5, y: -LEV_LEN+4, width: 9, height: LEV_LEN-4, rx: 4.5, fill: "url(#gLever)" }, lev);
+    mk("circle", { cx: 0, cy: -LEV_LEN, r: 9.5, fill: "url(#gKnob)" }, lev);
+    levers.push(lev); swEls.push(g);
+    g.addEventListener("click", () => toggle(i));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); } });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("button")) return;
+    const n = parseInt(e.key, 10); if (n >= 1 && n <= 5) toggle(n-1);
+  });
+
+  // menu
+  const items = $("items"), cntEls = [], liEls = [];
+  SUSHI.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="num" lang="ja">${s.k}</span><span class="names"><span class="n-jp" lang="ja">${s.jp}</span><span class="n-he">${s.he}</span></span><span class="cnt"></span>`;
+    items.appendChild(li); liEls.push(li); cntEls.push(li.querySelector(".cnt"));
+  });
+
+  // ---------- render ----------
+  const lidG = $("lid"), lidTop = $("lidTop"), lidUnder = $("lidUnder"), arm = $("arm"), peek = $("peek"),
+        eyes = $("eyes"), world = $("world"), bubble = $("bubble");
+  function render() {
+    lidG.setAttribute("transform", `translate(0 201) scale(1 ${S.lid.toFixed(3)}) translate(0 -201)`);
+    const up = S.lid > 0; lidTop.style.display = up ? "" : "none"; lidUnder.style.display = up ? "none" : "";
+    arm.setAttribute("transform", `translate(${S.armX} ${ARM_Y + S.armY}) rotate(${S.armA})`);
+    peek.setAttribute("transform", `translate(${S.armX + 14} ${205 + S.peekY})`);
+    eyes.setAttribute("transform", `translate(${S.look} ${Math.abs(S.look)*0.3})`);
+    levers.forEach((l, i) => l.setAttribute("transform", `translate(${SX[i]} ${PIV_Y}) rotate(${S["l"+i]})`));
+    world.setAttribute("transform", `translate(${S.shake} 0)`);
+    const x = Math.min(86, Math.max(14, (S.armX + 14) / 800 * 100));
+    bubble.style.left = x + "%";
+    bubble.style.top = ((205 + S.peekY - 36 - 40) / 510 * 100) + "%";
+  }
+
+  // ---------- tweening ----------
+  const owner = {}; let tid = 0;
+  const eio = p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
+  const eout = p => 1 - Math.pow(1 - p, 3);
+  const ein = p => p*p*p;
+  const mood = () => total < 6 ? 0 : total < 16 ? 1 : 2;
+  const pace = () => [1, .85, .62][mood()];
+  function tween(props, dur, ease = eio) {
+    const id = ++tid, from = {};
+    for (const k in props) { from[k] = S[k]; owner[k] = id; }
+    dur = Math.max(16, dur * pace());
+    return new Promise(res => {
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = ease(p);
+        for (const k in props) if (owner[k] === id) S[k] = from[k] + (props[k] - from[k]) * e;
+        render();
+        p < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms * pace()));
+
+  // ---------- sound ----------
+  let ac = null;
+  function sfx(kind) {
+    if (!soundOn) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      const set = (type, f0, f1, vol, len) => {
+        o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len*.6);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + len);
+        o.start(t); o.stop(t + len + .02);
+      };
+      if (kind === "click") set("square", 2200, 700, .05, .04);
+      else if (kind === "kon") set("sine", 980, 720, .18, .14);   // hyoshigi-like wood knock
+      else if (kind === "thunk") set("sine", 170, 60, .35, .2);
+    } catch (e) {}
+  }
+
+  // ---------- face & sushi ----------
+  function setSushi(i) {
+    current = i;
+    const t = SUSHI[i].t;
+    document.querySelectorAll("#peek .top").forEach(g => g.style.display = g.dataset.t === t ? "" : "none");
+    $("nigiri").style.display = t === "maki" ? "none" : "";
+    $("face").setAttribute("transform", t === "maki" ? "translate(0 -3)" : "");
+  }
+  function setFace() {
+    const m = mood();
+    $("mouth").setAttribute("d", ["M-4,15 Q0,19 4,15", "M-4,17 L4,16", "M-5,18 Q0,12 5,18"][m]);
+    $("brows").style.display = m ? "" : "none";
+    $("browL").setAttribute("d", m === 2 ? "M-16,-1 L-7,4" : "M-16,2 L-7,3");
+    $("browR").setAttribute("d", m === 2 ? "M7,4 L16,-1" : "M7,3 L16,2");
+    $("vein").style.display = m === 2 ? "" : "none";
+    ["blushL","blushR"].forEach(id => { $(id).setAttribute("fill", m === 2 ? "#ec5a4a" : "#f29a9a"); });
+    const md = $("mood"); md.dataset.m = m;
+    md.textContent = "מצב רוח: " + ["רגוע", "מתעצבן", "זועם"][m];
+  }
+  let lastLine = null;
+  function say(pair) {
+    bubble.querySelector(".bj").textContent = pair[0];
+    bubble.querySelector(".bh").textContent = pair[1];
+    bubble.classList.add("on");
+  }
+  const hush = () => bubble.classList.remove("on");
+  function pickLine() {
+    const pool = LINES[mood()].filter(l => l !== lastLine);
+    return lastLine = pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // ---------- UI updates ----------
+  function updateMenu() {
+    counts.forEach((c, i) => { cntEls[i].innerHTML = `${c}<small> ×</small>`; liEls[i].classList.toggle("lit", on[i]); });
+    $("total").textContent = total;
+    const sb = $("soundBtn"); sb.textContent = "צליל: " + (soundOn ? "פועל" : "כבוי"); sb.setAttribute("aria-pressed", soundOn);
+    setFace();
+  }
+  function setOn(i, val) {
+    on[i] = val; if (val) onAt[i] = performance.now();
+    lamps[i].setAttribute("fill", val ? "#ff5a3a" : "#3a2320");
+    lamps[i].setAttribute("filter", val ? "url(#glow)" : "");
+    swEls[i].setAttribute("aria-checked", val);
+    sfx("click");
+    tween({ ["l"+i]: val ? TILT : -TILT }, 90, eout);
+    liEls[i].classList.toggle("lit", val);
+  }
+  function toggle(i) {
+    setOn(i, !on[i]);
+    if (on[i]) cycle();
+  }
+  function next() {
+    let best = -1;
+    on.forEach((v, i) => { if (v && (best < 0 || onAt[i] < onAt[best])) best = i; });
+    return best;
+  }
+  function aimFor(i) {
+    const a = TILT * Math.PI/180;
+    const kx = SX[i] + LEV_LEN*Math.sin(a) + 6, ky = PIV_Y - LEV_LEN*Math.cos(a) - 2;
+    const dy = ARM_Y - ky, dx = Math.sqrt(STICK*STICK - dy*dy);
+    return { px: kx + dx, ang: Math.atan2(-dx, dy) * 180/Math.PI };
+  }
+
+  // ---------- the useless machine ----------
+  async function cycle() {
+    if (busy) return; busy = true;
+    try {
+      let first = true;
+      while (true) {
+        const i = next(); if (i < 0) break;
+        const everything = on.every(Boolean);
+        const { px, ang } = aimFor(i);
+        if (S.lid > 0) { sfx("kon"); await tween({ lid: -1.35 }, 260, eout); }
+        if (Math.abs(S.armX - px) > 1) {
+          if (S.armY < 80) { hush(); await tween({ armY: 90, peekY: 90, armA: 0, look: 0 }, 170, ein); }
+          S.armX = px; setSushi(i); render();
+        }
+        setFace();
+        await tween({ armY: 0, peekY: 0 }, 280, eout);
+        say(everything && first ? ALL : pickLine());
+        first = false;
+        if (total > 3 && Math.random() < .22) { await tween({ look: -2.5 }, 150); await wait(750); }
+        await tween({ look: -2.5 }, 110);
+        if (!on[i]) { say(SELF); await wait(500); await tween({ look: 0 }, 140); continue; }
+        await tween({ armA: ang }, 230, ein);
+        if (on[i]) {
+          setOn(i, false);
+          counts[i]++; total++; save(); updateMenu();
+        }
+        await tween({ armA: ang - 7 }, 80);
+        await tween({ armA: 0 }, 240, eout);
+        await tween({ look: 0 }, 120);
+        await wait(mood() === 2 ? 80 : 260);
+      }
+      hush();
+      await tween({ armY: 90, peekY: 90, armA: 0 }, 220, ein);
+      await tween({ lid: 1 }, mood() === 2 ? 110 : 200, ein);
+      sfx("thunk");
+      if (mood() === 2 && !reduced) {
+        for (const x of [4, -4, 3, -2, 0]) await tween({ shake: x }, 45);
+      }
+    } finally { busy = false; }
+    if (next() >= 0) cycle();
+  }
+
+  $("soundBtn").addEventListener("click", () => { soundOn = !soundOn; save(); updateMenu(); });
+  $("resetBtn").addEventListener("click", () => { counts = [0,0,0,0,0]; total = 0; save(); updateMenu(); });
+
+  setSushi(2); updateMenu(); render();
+})();
+</script>
+
+</html>
